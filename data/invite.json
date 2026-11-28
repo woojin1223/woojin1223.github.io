@@ -39,15 +39,18 @@
     "bl": "MARCH 7,\n2027 12:00 PM",
     "br": "WOOJIN\nYUREE",
     "bride": "",
-    "caption": "결혼합니다. ",
+    "caption": "2027년 3월 7일 오후 12시, \n결혼합니다. ",
+    "conj": "과",
     "couple": "우진과 유리 ",
     "groom": "WOOJIN",
     "interval": 1,
     "inviteLine": "You are invited to the marriage of",
+    "name1": "우진",
+    "name2": "유리,",
     "reel": [
+      "0f6039237f6adece1c3eae82fdae6e11",
       "7819d1921411e36f090e693777548fb1",
-      "b5328d9df5e1ae261ac204c2cb5db1f8",
-      "b305972ca6aa72bd13e0a1e4432d935b"
+      "b5328d9df5e1ae261ac204c2cb5db1f8"
     ],
     "tl": "SAVE OUR\nDATE",
     "tr": "LOTTE HOTEL WORLD\nSEOUL"
@@ -120,6 +123,10 @@
       "fs": 26,
       "lh": 1
     },
+    "cover.conj": {
+      "dx": -4,
+      "dy": 1
+    },
     "cover.couple": {
       "dx": 0,
       "dy": 0,
@@ -144,18 +151,30 @@
     },
     "greet.brideName": {
       "dx": 5,
-      "dy": 1
+      "dy": 1,
+      "fs": 16,
+      "lh": 1.429
+    },
+    "greet.brideParents": {
+      "fs": 16,
+      "lh": 1.429
     },
     "greet.groomName": {
       "dx": 5,
-      "dy": 0
+      "dy": 0,
+      "fs": 16,
+      "lh": 1.429
+    },
+    "greet.groomParents": {
+      "fs": 16,
+      "lh": 1.429
     },
     "greet.p1": {
-      "fs": 15,
+      "fs": 16,
       "lh": 2
     },
     "greet.p2": {
-      "fs": 15,
+      "fs": 16,
       "lh": 2
     },
     "greet.sign": {
@@ -163,7 +182,7 @@
       "lh": 2
     },
     "greet.title": {
-      "fs": 15,
+      "fs": 16,
       "lh": 2
     },
     "labels.parking": {

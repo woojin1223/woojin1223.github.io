@@ -29,7 +29,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("bg/pap
 .tw{font-family:var(--font-typewriter)}.mono{font-family:var(--font-mono)}
 .pl{white-space:pre-line}
 p{margin:0}
-h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);text-transform:lowercase;text-align:center;margin:0 0 32px}
+h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);color:var(--ink);text-transform:lowercase;text-align:center;margin:0 0 32px}
 .eyebrow{font:10px/1.45 var(--font-typewriter);text-transform:uppercase;color:var(--primary)}
 /* cover */
 .cover{position:relative;min-height:calc(100svh / var(--z,1));padding:28px;display:grid;grid-template-rows:auto 1fr auto}
@@ -40,9 +40,12 @@ h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);text-transform:lower
 .invite{text-align:center;display:grid;gap:8px;margin-bottom:12px}
 .inv1{font:12px/18px var(--font-typewriter);color:var(--ink);letter-spacing:.02em}
 /* couple names: high-contrast display serif, upright first line + italic second line (Playfair Display — closest free match to the reference) */
-.inv2{font:700 26px/.95 "Gowun Batang","Noto Serif",Georgia,serif;letter-spacing:-.015em;color:var(--primary)}.inv2 .l{display:block}.inv2 em{font-style:italic}
+.inv2{font:700 26px/.95 "Gowun Batang","Noto Serif",Georgia,serif;letter-spacing:-.015em;color:var(--ink)}.inv2 .l{display:block}.inv2 em{font-style:italic}
 /* like the reference: upright first line nudged right, italic line below */
 .inv2 span.l{padding-left:0}.inv2 em.l{margin-top:-.02em}
+.couple3{display:flex;justify-content:center;align-items:baseline;gap:6px}
+.couple3 .conj2{font:700 21px/1 "Gowun Batang","Noto Serif",Georgia,serif;color:var(--ink)}
+body:not(.editing) .couple3 .pl:empty{display:none}
 .stack{position:relative;width:min(88%,390px);aspect-ratio:1280/1017;margin:8px auto}
 .cover .cap{width:min(88%,390px);margin:4px auto 0;font:400 14px/1.7 "Gowun Batang","Noto Serif",Georgia,serif;color:var(--ink);text-align:center}
 body:not(.editing) .cover .cap:empty{display:none}
@@ -210,7 +213,7 @@ function render(){
   $("app").innerHTML=`
   <section class="cover" data-n="01">
     <div class="corners eyebrow">${T("cover.tl","eyebrow")}<div class="r">${T("cover.tr","eyebrow")}</div></div>
-    <div class="mid"><div class="invite">${T("cover.inviteLine","inv1")}${editing?T("cover.couple","inv2"):`<p class="inv2" data-k="cover.couple">${String(S.cover.couple||"").split("\n").map((l,i)=>i?`<em class="l">${esc(l)}</em>`:`<span class="l">${esc(l)}</span>`).join("")}</p>`}</div>
+    <div class="mid"><div class="invite">${T("cover.inviteLine","inv1")}<div class="couple3">${T("cover.name1","inv2 nm","span","신랑 이름")}${T("cover.conj","conj2","span","과")}${T("cover.name2","inv2 nm","span","신부 이름")}</div></div>
     <div class="stack" id="stack">${S.cover.reel.length?"":`<div class="ph stack-empty"><div class="lbl">${IMGP}<b>cover reel</b><small>편집 모드에서 사진을 추가하세요</small></div></div>`}</div>
     ${T("cover.caption","cap","p","폴라로이드 아래 문구")}
     <div class="reel-ed">${S.cover.reel.map((id,i)=>`<figure><img src="/_blob/${esc(id)}" alt=""><div class="ctl"><button class="btn" data-act="reelL" data-i="${i}" aria-label="앞으로">‹</button><button class="btn" data-act="reelR" data-i="${i}" aria-label="뒤로">›</button><button class="btn" data-act="reelDel" data-i="${i}" aria-label="삭제">×</button></div></figure>`).join("")}<button class="btn mini" data-act="reelAdd">+ 사진 추가</button></div></div>
@@ -330,7 +333,8 @@ function mapMount(){const slot=$("mapSlot");if(!slot)return;const key=String(S.v
   const sig=key+"|"+ts;if(mapNode&&mapSig===sig){slot.prepend(mapNode);return}
   mapSig=sig;mapNode=document.createElement("div");mapNode.className="map-box";mapNode.innerHTML=`<div id="daumRoughmapContainer${esc(ts)}" class="root_daum_roughmap root_daum_roughmap_landing"></div>`;slot.prepend(mapNode);
   const node=mapNode;mapLoad().then(()=>{if(node!==mapNode)return;new daum.roughmap.Lander({timestamp:ts,key:key,mapWidth:String(Math.round(slot.clientWidth)||424),mapHeight:"240"}).render()}).catch(()=>{if(node===mapNode)node.innerHTML=`<p class="map-off">지도는 공개 청첩장 페이지에서 표시됩니다</p>`})}
-{const _render=render;render=function(){_render();mapMount()}}
+function coupleSplit(){const c=S.cover;if(!c||c.name1!=null)return;const m=/^(\S+?)(과|와)\s+(.+)$/.exec(String(c.couple||"").trim());if(m){c.name1=m[1];c.conj=m[2];c.name2=m[3]}else{c.name1=String(c.couple||"").trim();c.conj="";c.name2=""}}
+{const _render=render;render=function(){coupleSplit();_render();mapMount()}}
 /* keep the 480px design identical on every phone: scale the whole column instead of reflowing it */
 const ZOOM=()=>Math.min(1,(document.documentElement.clientWidth||innerWidth)/480);
 function fit(){const z=ZOOM();document.documentElement.style.setProperty("--z",z);$("app").style.zoom=z===1?"":z}
