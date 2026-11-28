@@ -2,15 +2,15 @@
   "accounts": {
     "bride": [
       {
-        "bank": "",
+        "bank": "우리은행",
         "name": "박유리",
-        "num": "",
+        "num": "1002-441-239773",
         "role": "신부"
       },
       {
-        "bank": "",
+        "bank": "우리은행",
         "name": "손효주",
-        "num": "",
+        "num": "335-123929-02-004",
         "role": "어머니"
       }
     ],
@@ -36,10 +36,11 @@
     ]
   },
   "cover": {
-    "bl": "",
+    "bl": "MARCH 7,\n2027 12:00 PM",
     "br": "WOOJIN\nYUREE",
     "bride": "",
-    "couple": "Woojin Ahn · Yuree Park ",
+    "caption": "결혼합니다. ",
+    "couple": "우진과 유리 ",
     "groom": "WOOJIN",
     "interval": 1,
     "inviteLine": "You are invited to the marriage of",
@@ -53,7 +54,7 @@
   },
   "credit": "안우진 · 박유리",
   "day": {
-    "month": "",
+    "month": "2027년 3월 7일 일요일, 12:00 PM",
     "time": ""
   },
   "gallery": [
@@ -73,22 +74,22 @@
   },
   "hero": "b5328d9df5e1ae261ac204c2cb5db1f8",
   "labels": {
-    "account": "account",
-    "album": "album",
+    "account": "마음 전해주시는 곳",
+    "album": "",
     "brideAcc": "신부측 계좌번호",
     "copyBtn": "링크 복사",
     "d": "DAY",
-    "day": "save our date",
+    "day": "예식 일정",
     "ddayMsg": "우진 ♥ 유리의 결혼식이 {d}일 남았습니다.",
     "ddayPast": "우진 ♥ 유리가 함께한 지 {d}일째입니다.",
     "ddayToday": "오늘, 우진 ♥ 유리가 결혼합니다.",
     "groomAcc": "신랑측 계좌번호",
     "h": "HOUR",
     "kakao": "카카오 길찾기",
-    "location": "location",
+    "location": "오시는 길",
     "m": "MIN",
     "naver": "네이버 길찾기",
-    "notice": "notice",
+    "notice": "안내",
     "parking": "PARKING",
     "s": "SEC",
     "share": "SHARE THE INVITATION",
@@ -105,6 +106,14 @@
   },
   "shareUrl": "",
   "style": {
+    "cover.bl": {
+      "fs": 12,
+      "lh": 1.45
+    },
+    "cover.br": {
+      "fs": 12,
+      "lh": 1.45
+    },
     "cover.bride": {
       "dx": 0,
       "dy": 0,
@@ -112,7 +121,7 @@
       "lh": 1
     },
     "cover.couple": {
-      "dx": -11,
+      "dx": 0,
       "dy": 0,
       "fs": 38,
       "lh": 0.95
@@ -121,6 +130,18 @@
       "dx": 0,
       "dy": -8
     },
+    "cover.tl": {
+      "fs": 12,
+      "lh": 1.45
+    },
+    "cover.tr": {
+      "fs": 12,
+      "lh": 1.45
+    },
+    "day.month": {
+      "fs": 16,
+      "lh": 1.333
+    },
     "greet.brideName": {
       "dx": 5,
       "dy": 1
@@ -128,6 +149,50 @@
     "greet.groomName": {
       "dx": 5,
       "dy": 0
+    },
+    "greet.p1": {
+      "fs": 15,
+      "lh": 2
+    },
+    "greet.p2": {
+      "fs": 15,
+      "lh": 2
+    },
+    "greet.sign": {
+      "fs": 15,
+      "lh": 2
+    },
+    "greet.title": {
+      "fs": 15,
+      "lh": 2
+    },
+    "labels.parking": {
+      "fs": 14,
+      "lh": 1.667
+    },
+    "labels.transit": {
+      "fs": 14,
+      "lh": 1.667
+    },
+    "notice.p1": {
+      "fs": 15,
+      "lh": 2.286
+    },
+    "notice.p2": {
+      "fs": 15,
+      "lh": 2.286
+    },
+    "venue.addr": {
+      "fs": 13,
+      "lh": 1.667
+    },
+    "venue.parking": {
+      "fs": 13,
+      "lh": 1.667
+    },
+    "venue.transit": {
+      "fs": 13,
+      "lh": 1.667
     }
   },
   "venue": {
@@ -135,6 +200,8 @@
     "en": "LOTTE HOTEL WORLD",
     "kakao": "롯데호텔 월드",
     "ko": "롯데호텔 월드 에메랄드룸, 3층",
+    "mapKey": "5st6tnuntfq",
+    "mapTs": "1795872022020",
     "naver": "롯데호텔 월드",
     "parking": "\n지하 2,3층 H구역 (호텔 전용 주차구역)을 이용하실 수 있습니다.",
     "transit": "지하철 이용 시, 2,8호선 잠실역 3번 출구 도보 1분 앞에 있습니다."
